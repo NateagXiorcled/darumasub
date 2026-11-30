@@ -18,13 +18,18 @@
     if (document.getElementById('darumasub-use-key')) return;
     const box = document.createElement('div');
     box.style.cssText = 'margin:12px 0;padding:12px 14px;border-radius:10px;background:#c8102e;color:#fff;font:600 15px system-ui;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
-    box.innerHTML = '<span>達磨 DarumaSub</span>';
+    box.innerHTML = '<span style="color:#fff !important">達磨 DarumaSub</span>';
     const btn = document.createElement('button');
     btn.id = 'darumasub-use-key';
     btn.type = 'button';
     btn.textContent = 'Utiliser cette clé dans DarumaSub';
-    btn.style.cssText = 'all:unset;cursor:pointer;background:#fff;color:#c8102e;padding:7px 14px;border-radius:7px;font:700 15px system-ui';
+    // !important : les styles du site Jimaku écrasent sinon les couleurs du bouton
+    for (const [k, v] of Object.entries({ all: 'unset', cursor: 'pointer', background: '#ffffff', color: '#c8102e',
+      padding: '8px 16px', 'border-radius': '7px', font: '700 15px system-ui, sans-serif', border: '2px solid #ffffff' })) {
+      btn.style.setProperty(k, v, 'important');
+    }
     const state = document.createElement('span');
+    state.style.setProperty('color', '#ffffff', 'important');
     btn.addEventListener('click', () => {
       state.textContent = 'Vérification…';
       chrome.runtime.sendMessage({ type: 'jimaku-save', key: keyOf(inp) }, (res) => {

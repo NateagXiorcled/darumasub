@@ -10,6 +10,8 @@ Sous-titres japonais automatiques, furigana et dictionnaire au survol, sur YouTu
 ![Gratuit](https://img.shields.io/badge/100%25-gratuit-2e7d32)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-555)](LICENSE)
 
+**[📖 Guide d'installation pas à pas (avec captures)](docs/GUIDE.md)**
+
 <img src="docs/screenshots/02-dictionnaire.jpg" alt="Survol d'un mot : la traduction s'affiche" width="820">
 
 </div>
@@ -125,7 +127,11 @@ Clique sur l'icône **字** dans la barre de Chrome.
 
 ---
 
-## Installation (2 minutes)
+## Installation (5 minutes)
+
+👉 **Le plus simple : suis le [guide pas à pas illustré](docs/GUIDE.md)** (installation + clé Jimaku).
+
+En bref :
 
 1. Télécharge **DarumaSub.zip** dans la [dernière version](../../releases/latest) et dézippe-le.
 2. **Mac** : double-clique sur `Installer DarumaSub.command` et suis la fenêtre.

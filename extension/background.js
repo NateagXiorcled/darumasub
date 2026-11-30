@@ -12,7 +12,7 @@ chrome.runtime.onInstalled.addListener((d) => {
 });
 
 async function jimaku(path, key) {
-  const r = await fetch(JIMAKU + path, { headers: { Authorization: key, 'X-Client-Id': 'DarumaSub/1.2' } });
+  const r = await fetch(JIMAKU + path, { headers: { Authorization: key, 'X-Client-Id': 'DarumaSub/1.3' } });
   if (r.status === 401) throw new Error('cle');
   if (!r.ok) throw new Error('http ' + r.status);
   return r.json();
@@ -73,7 +73,7 @@ async function findSubs({ title, episode, season }) {
   const ranked = rankFiles(files, episode || 0);
   if (!ranked.length) return { error: 'noepisode', entry: entry.name };
   const file = ranked[0];
-  const r = await fetch(file.url, { headers: { Authorization: jimakuKey, 'X-Client-Id': 'DarumaSub/1.2' } });
+  const r = await fetch(file.url, { headers: { Authorization: jimakuKey, 'X-Client-Id': 'DarumaSub/1.3' } });
   if (!r.ok) return { error: 'download' };
   const buf = await r.arrayBuffer();
   // la plupart des fichiers sont en UTF-8 ; certains vieux .srt sont en Shift-JIS

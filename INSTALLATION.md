@@ -1,5 +1,7 @@
 # 達磨 DarumaSub — installation
 
+📖 **Guide illustré pas à pas (avec captures) :** https://github.com/NateagXiorcled/darumasub/blob/main/docs/GUIDE.md
+
 ## En 1 minute
 1. Double-clique sur **`Installer DarumaSub.command`**
    (la première fois, macOS peut demander : clic droit → Ouvrir → Ouvrir).
