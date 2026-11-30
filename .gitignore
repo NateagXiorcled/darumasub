@@ -1,0 +1,6 @@
+# clé privée de l'extension : NE JAMAIS PUBLIER
+*.pem
+# sources téléchargées (reconstructibles) et zips générés
+_sources/
+dist/
+.DS_Store

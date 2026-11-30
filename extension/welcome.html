@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bienvenue dans DarumaSub</title>
+<style>
+  :root { --red: #c8102e; --ink: #1c1c1c; --paper: #fffaf2; --line: #e6dccb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--paper); }
+  header { background: var(--red); color: #fff; padding: 36px 20px; text-align: center; }
+  header h1 { margin: 0; font-size: 34px; }
+  header p { margin: 6px 0 0; opacity: .9; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 18px 0; }
+  .card h2 { margin: 0 0 10px; font-size: 21px; display: flex; gap: 10px; align-items: center; }
+  .num { background: var(--red); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 16px; flex: none; }
+  .done { background: #2e7d32; }
+  ol { padding-left: 22px; margin: 8px 0; } li { margin: 6px 0; }
+  a { color: var(--red); font-weight: 600; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  input { flex: 1; min-width: 220px; font: 16px ui-monospace, monospace; padding: 10px 12px; border: 2px solid var(--line); border-radius: 8px; }
+  input:focus { outline: none; border-color: var(--red); }
+  button { font: 600 16px system-ui; background: var(--red); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; }
+  #jstate { margin-top: 8px; font-weight: 600; min-height: 1.4em; }
+  #jstate.ok { color: #2e7d32; } #jstate.ko { color: var(--red); }
+  table { border-collapse: collapse; width: 100%; } td { padding: 5px 0; border-bottom: 1px solid var(--line); }
+  kbd { background: #efe4d2; border-radius: 5px; padding: 1px 7px; font: 14px ui-monospace, monospace; }
+  .sites { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sites span { background: #efe4d2; border-radius: 20px; padding: 4px 12px; font-size: 15px; }
+  small { color: #7a6a55; }
+</style>
+</head>
+<body>
+<header>
+  <h1>達磨 DarumaSub est installé ✓</h1>
+  <p>Sous-titres japonais, furigana et dictionnaire, automatiquement</p>
+</header>
+<main>
+  <div class="card">
+    <h2><span class="num done">✓</span> Ça marche déjà, sans rien faire</h2>
+    <div class="sites"><span>YouTube</span><span>Netflix</span><span>Disney+</span><span>Crunchyroll</span><span>ADN</span></div>
+    <p>Lance une vidéo : DarumaSub trouve tout seul la piste japonaise, ajoute les furigana et
+      <b>traduit le mot que tu survoles</b> (la vidéo se met en pause le temps de lire).</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">1</span> Une seule étape (2 minutes) : les animés d'ADN et Crunchyroll</h2>
+    <p>ADN et Crunchyroll n'ont presque jamais de sous-titres japonais. DarumaSub va les chercher
+      tout seul sur <b>Jimaku</b>, la grande bibliothèque gratuite de sous-titres japonais.
+      Il lui faut juste ta clé (gratuite) :</p>
+    <ol>
+      <li>Crée un compte gratuit sur <a href="https://jimaku.cc/login" target="_blank">jimaku.cc/login</a> (un pseudo + un mot de passe, pas d'e-mail).</li>
+      <li>Va sur ta <a href="https://jimaku.cc/account" target="_blank">page de compte</a> et génère ta clé dans la partie <b>« API Key »</b>.</li>
+      <li>Copie la clé et colle-la ici :</li>
+    </ol>
+    <div class="row">
+      <input id="jkey" placeholder="colle ta clé Jimaku ici" autocomplete="off" spellcheck="false">
+      <button id="jtest">Enregistrer</button>
+    </div>
+    <div id="jstate"></div>
+    <small>Sans clé, tout le reste marche quand même : tu peux aussi glisser un fichier .srt/.ass sur la vidéo.</small>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span> Désactive les anciennes extensions</h2>
+    <p>Si tu as <b>asbplayer</b> ou <b>Yomitan</b>, désactive-les dans <kbd>chrome://extensions</kbd> pour éviter les sous-titres en double.</p>
+  </div>
+
+  <div class="card">
+    <h2>⌨️ Raccourcis pendant la vidéo</h2>
+    <table>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Phrase précédente / suivante</td></tr>
+      <tr><td><kbd>S</kbd></td><td>Réécouter la phrase</td></tr>
+      <tr><td><kbd>R</kbd></td><td>Boucle sur la phrase</td></tr>
+      <tr><td><kbd>A</kbd></td><td>Pause automatique à la fin de chaque phrase</td></tr>
+      <tr><td><kbd>B</kbd></td><td>Flou : écoute d'abord, survole pour lire</td></tr>
+      <tr><td><kbd>Y</kbd></td><td>Furigana on/off</td></tr>
+      <tr><td><kbd>H</kbd></td><td>Masquer / afficher</td></tr>
+      <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Sous-titres plus tôt / plus tard (±0,5 s) — mémorisé pour toute la série</td></tr>
+    </table>
+  </div>
+  <p><small>Dictionnaire : JMdict © EDRDG (CC BY-SA 4.0) · Découpage : kuromoji (Apache 2.0) · Sous-titres communautaires : jimaku.cc</small></p>
+</main>
+<script src="jimaku-key.js"></script>
+</body>
+</html>

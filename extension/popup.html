@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DarumaSub</title>
+<style>
+  body { width: 300px; margin: 0; font: 14px/1.4 system-ui, -apple-system, sans-serif; color: #1c1c1c; background: #fffaf2; }
+  header { background: #c8102e; color: #fff; padding: 12px 14px; font-weight: 700; font-size: 16px; }
+  header small { display: block; font-weight: 400; opacity: .85; font-size: 12px; }
+  section { padding: 10px 14px; }
+  label { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; cursor: pointer; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: #c8102e; }
+  h2 { font-size: 12px; text-transform: uppercase; color: #8a6d45; margin: 8px 0 4px; letter-spacing: .05em; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 3px 0; }
+  kbd { background: #efe4d2; border-radius: 4px; padding: 1px 6px; font: 12px ui-monospace, monospace; }
+  footer { font-size: 11px; color: #8a7a64; padding: 8px 14px 12px; }
+  #jstate.ok { color: #2e7d32; } #jstate.ko { color: #c8102e; }
+</style>
+</head>
+<body>
+<header>達磨 DarumaSub<small>YouTube · Netflix · Disney+ · Crunchyroll · ADN</small></header>
+<section>
+  <label>Afficher les sous-titres <input type="checkbox" data-k="enabled"></label>
+  <label>Furigana au-dessus des kanji <input type="checkbox" data-k="furigana"></label>
+  <label>Pause quand je survole la phrase <input type="checkbox" data-k="hoverPause"></label>
+  <label>Pause à la fin de chaque phrase <input type="checkbox" data-k="autoPause"></label>
+  <label>Flou (écoute d'abord) <input type="checkbox" data-k="blur"></label>
+  <h2>Sous-titres auto ADN / Crunchyroll (Jimaku)</h2>
+  <div style="display:flex;gap:6px"><input id="jkey" placeholder="clé Jimaku" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;padding:5px 7px;border:1px solid #d9cbb3;border-radius:6px;font:12px ui-monospace,monospace"><button id="jtest" style="background:#c8102e;color:#fff;border:0;border-radius:6px;padding:5px 9px;cursor:pointer">OK</button></div>
+  <div id="jstate" style="font-size:12px;margin-top:4px;min-height:1.2em"></div>
+  <a href="welcome.html" target="_blank" style="font-size:12px;color:#c8102e">Comment avoir ma clé gratuite ?</a>
+  <h2>Raccourcis pendant la vidéo</h2>
+  <table>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Phrase précédente / suivante</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Réécouter la phrase</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Boucle sur la phrase</td></tr>
+    <tr><td><kbd>A</kbd></td><td>Pause auto on/off</td></tr>
+    <tr><td><kbd>B</kbd></td><td>Flou on/off</td></tr>
+    <tr><td><kbd>Y</kbd></td><td>Furigana on/off</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Masquer / afficher</td></tr>
+    <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Sous-titres plus tôt / plus tard (mémorisé par série)</td></tr>
+  </table>
+</section>
+<footer>Survole un mot pour voir sa traduction. Dictionnaire : JMdict © EDRDG (CC BY-SA 4.0). Découpage : kuromoji (Apache 2.0).</footer>
+<script src="popup.js"></script>
+<script src="jimaku-key.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* DarumaSub — sous-titres lisibles (pensés dys/TDAH) */
+/* masque les sous-titres natifs du site quand DarumaSub affiche les siens */
+html.ds-active .ytp-caption-window-container,
+html.ds-active.ds-site-netflix .player-timedtext,
+html.ds-active.ds-site-disney .dss-subtitle-renderer-wrapper,
+html.ds-active.ds-site-disney .hive-subtitle-renderer-wrapper { display: none !important; }
+
+.ds-root {
+  --ds-font: 32px;
+  --ds-red: #c8102e;
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+
+/* ----- ligne de sous-titres ----- */
+.ds-line {
+  position: absolute; left: 0; right: 0; bottom: 12%;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 88%;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: var(--ds-font);
+  font-weight: 600;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: #fff;
+  pointer-events: auto;
+  cursor: default;
+}
+.ds-line.has {
+  background: rgba(0, 0, 0, 0.62);
+  padding: 0.1em 0.55em 0.05em;
+  border-radius: 0.3em;
+}
+.ds-root.ds-hidden .ds-line { display: none; }
+.ytp-autohide .ds-line { bottom: 6%; }
+/* deux répliques qui se chevauchent : une ligne chacune */
+.ds-row { display: block; }
+.ds-row + .ds-row { margin-top: 0.1em; }
+/* un mot ne se coupe jamais en fin de ligne */
+.ds-tok { display: inline-block; border-radius: 0.15em; transition: background 0.1s; }
+.ds-tok:hover, .ds-tok.hl { background: rgba(200, 16, 46, 0.75); }
+.ds-line ruby rt {
+  font-size: 0.48em;
+  font-weight: 500;
+  color: #ffd27a;
+  letter-spacing: 0;
+}
+.ds-root.ds-blur .ds-line { filter: blur(0.35em); transition: filter 0.15s; }
+.ds-root.ds-blur .ds-line:hover { filter: none; }
+
+/* ----- popup dictionnaire ----- */
+.ds-popup {
+  position: absolute; display: none;
+  width: min(440px, 80%);
+  max-height: 55%;
+  overflow-y: auto;
+  background: #fffaf2; color: #1c1c1c;
+  border-top: 5px solid var(--ds-red);
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  font-size: 16px; line-height: 1.45;
+  pointer-events: auto;
+  text-align: left;
+}
+.ds-popup.show { display: block; }
+.ds-entry + .ds-entry { border-top: 1px solid #e6dccb; margin-top: 8px; padding-top: 8px; }
+.ds-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ds-popup .ds-w { font-size: 28px; font-weight: 700; }
+.ds-popup .ds-r { font-size: 18px; color: var(--ds-red); font-weight: 600; }
+.ds-common {
+  font-size: 11px; background: #2e7d32; color: #fff;
+  padding: 1px 7px; border-radius: 9px; font-family: system-ui, sans-serif;
+}
+.ds-popup ol { margin: 6px 0 0; padding-left: 22px; font-family: system-ui, -apple-system, sans-serif; }
+.ds-popup li { margin: 3px 0; }
+.ds-popup .pos {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+  background: #efe4d2; color: #6b5636; padding: 1px 6px; border-radius: 4px; margin-right: 6px;
+}
+.ds-popup .fr { font-weight: 600; font-size: 17px; }
+.ds-popup .en { color: #555; }
+.ds-popup .en::before { content: "EN · "; font-size: 11px; color: #999; }
+.ds-none { color: #777; font-family: system-ui, sans-serif; margin-top: 4px; }
+
+/* ----- barre d'outils ----- */
+.ds-bar {
+  position: absolute; top: 10px; right: 10px; left: 10px;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 13px;
+  opacity: 0; transition: opacity 0.2s;
+  pointer-events: none;
+}
+#movie_player:not(.ytp-autohide):hover .ds-bar,
+.ds-root.ds-floating.ds-hover .ds-bar,
+.ds-root.ds-show-bar .ds-bar { opacity: 1; pointer-events: auto; }
+.ds-brand { color: #fff; font-weight: 700; background: var(--ds-red); padding: 4px 9px; border-radius: 6px; }
+.ds-status { color: #fff; background: rgba(0,0,0,0.65); padding: 4px 9px; border-radius: 6px; margin-right: auto; }
+.ds-status:empty { display: none; }
+.ds-bar button {
+  all: unset; cursor: pointer;
+  color: #ddd; background: rgba(0,0,0,0.65);
+  padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15);
+}
+.ds-bar button:hover { background: rgba(0,0,0,0.85); color: #fff; }
+.ds-bar button.on { background: var(--ds-red); color: #fff; border-color: var(--ds-red); }
+
+/* ----- mode flottant (Netflix, Disney+, Crunchyroll) : le calque suit la vidéo ----- */
+.ds-root.ds-floating { position: fixed; inset: auto; z-index: 2147483646; }
+/* au-dessus des barres de contrôle de Netflix / Disney+ / ADN / Crunchyroll */
+.ds-root.ds-floating .ds-line { bottom: 17%; }
+/* barre d'outils : seuls les boutons visibles captent la souris (jamais la bande entière) */
+.ds-bar, .ds-bar > * { pointer-events: none !important; }
+#movie_player:not(.ytp-autohide):hover .ds-bar > *,
+.ds-root.ds-show-bar .ds-bar > *,
+.ds-root.ds-floating.ds-hover .ds-bar > * { pointer-events: auto !important; }
+/* sites en mode flottant : barre centrée juste au-dessus des sous-titres,
+   loin des boutons du site (retour en haut à gauche, réglages en haut à droite) */
+.ds-root.ds-floating .ds-bar { top: auto; bottom: calc(17% + var(--ds-font) * 4.4); left: 50%; right: auto; transform: translateX(-50%); justify-content: center; width: max-content; max-width: 90%; }
+.ds-root.ds-floating .ds-status { margin-right: 0; }

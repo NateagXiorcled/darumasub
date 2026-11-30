@@ -1,0 +1,129 @@
+{
+  "manifest_version": 3,
+  "name": "DarumaSub — sous-titres japonais",
+  "short_name": "DarumaSub",
+  "version": "1.3.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv1AkVBi7IE/7YoV//Zdd/AbHyiwP92wyxbrThICL7LQnRH4Nl8e+tqo03IirrUea57bEs6L5ZE+udDB5e6jzTAi77BIk9D5iaf+yFw1teODTg+9ooflMIpsvWytECw1X3Hv/3Rh01u6nc+Y64irdYmqEAaFVKAiAF9wvs8nW9XW2Cbt2x6uqxpNNTL/4mv/F/mUEDr/0LuRG4Uatdfxc6/R9BymMI2Pw2kjrmo5KU/GtrKOl2m48GiRQfQ4Eb/tCofLuWudde4TCuAXwB1zDl3b8z+LusiuBHzwpV3Dur2hLuSuagF/ZPBR72tmmZjWIFwimgYTVxKKiQdSM8zQ/2wIDAQAB",
+  "description": "Sous-titres japonais automatiques sur YouTube, Netflix, Disney+, Crunchyroll et ADN : furigana, dictionnaire au survol (FR/EN), pause et navigation phrase par phrase.",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DarumaSub"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "hook-youtube.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "hook-netflix.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.disneyplus.com/*",
+        "https://*.disneyplus.com/*"
+      ],
+      "js": [
+        "hook-disney.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.crunchyroll.com/*",
+        "https://static.crunchyroll.com/*"
+      ],
+      "js": [
+        "hook-crunchyroll.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://www.netflix.com/*",
+        "https://www.disneyplus.com/*",
+        "https://*.disneyplus.com/*",
+        "https://www.crunchyroll.com/*",
+        "https://static.crunchyroll.com/*",
+        "https://animationdigitalnetwork.com/*",
+        "https://*.animationdigitalnetwork.com/*",
+        "https://animationdigitalnetwork.fr/*",
+        "https://*.animationdigitalnetwork.fr/*"
+      ],
+      "js": [
+        "lib/kuromoji.js",
+        "content.js"
+      ],
+      "css": [
+        "overlay.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://jimaku.cc/account*"
+      ],
+      "js": [
+        "jimaku-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/kuromoji-dict/*",
+        "dict/*",
+        "dict/idx/*",
+        "dict/ent/*",
+        "overlay.css"
+      ],
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://www.netflix.com/*",
+        "https://www.disneyplus.com/*",
+        "https://*.disneyplus.com/*",
+        "https://www.crunchyroll.com/*",
+        "https://static.crunchyroll.com/*",
+        "https://animationdigitalnetwork.com/*",
+        "https://*.animationdigitalnetwork.com/*",
+        "https://animationdigitalnetwork.fr/*",
+        "https://*.animationdigitalnetwork.fr/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://jimaku.cc/*"
+  ]
+}
