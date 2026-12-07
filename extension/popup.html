@@ -16,11 +16,29 @@
   kbd { background: #efe4d2; border-radius: 4px; padding: 1px 6px; font: 12px ui-monospace, monospace; }
   footer { font-size: 11px; color: #8a7a64; padding: 8px 14px 12px; }
   #jstate.ok { color: #2e7d32; } #jstate.ko { color: #c8102e; }
+  /* interrupteur général */
+  .power { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid #ecdfca; border-radius: 10px; padding: 10px 12px; margin: 12px 14px 0; }
+  .power b { font-size: 15px; }
+  .power small { display: block; color: #8a7a64; font-size: 12px; }
+  .switch { position: relative; width: 46px; height: 26px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch span { position: absolute; inset: 0; background: #c9c2b8; border-radius: 26px; transition: .2s; cursor: pointer; }
+  .switch span::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .switch input:checked + span { background: #c8102e; }
+  .switch input:checked + span::before { transform: translateX(20px); }
+  .site { margin: 8px 14px 0; display: none; }
+  body.off header { background: #6b6b6b; }
+  body.off section.opts, body.off .site { opacity: .4; pointer-events: none; }
 </style>
 </head>
 <body>
 <header>達磨 DarumaSub<small>YouTube · Netflix · Disney+ · Crunchyroll · ADN</small></header>
-<section>
+<div class="power">
+  <div><b id="ptitle">Activé</b><small id="psub">Sous-titres japonais automatiques</small></div>
+  <label class="switch" title="Activer / désactiver DarumaSub partout (Alt+Maj+D)"><input type="checkbox" id="power"><span></span></label>
+</div>
+<label class="site" id="siteRow"><span>Activé sur <b id="siteName">ce site</b></span> <input type="checkbox" id="siteOn"></label>
+<section class="opts">
   <label>Afficher les sous-titres <input type="checkbox" data-k="enabled"></label>
   <label>Furigana au-dessus des kanji <input type="checkbox" data-k="furigana"></label>
   <label>Pause quand je survole la phrase <input type="checkbox" data-k="hoverPause"></label>
@@ -40,6 +58,7 @@
     <tr><td><kbd>Y</kbd></td><td>Furigana on/off</td></tr>
     <tr><td><kbd>H</kbd></td><td>Masquer / afficher</td></tr>
     <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Sous-titres plus tôt / plus tard (mémorisé par série)</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>⇧</kbd>+<kbd>D</kbd></td><td>Activer / désactiver DarumaSub</td></tr>
   </table>
 </section>
 <footer>Survole un mot pour voir sa traduction. Dictionnaire : JMdict © EDRDG (CC BY-SA 4.0). Découpage : kuromoji (Apache 2.0).</footer>

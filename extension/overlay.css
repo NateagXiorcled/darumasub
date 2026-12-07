@@ -122,3 +122,6 @@ html.ds-active.ds-site-disney .hive-subtitle-renderer-wrapper { display: none !i
    loin des boutons du site (retour en haut à gauche, réglages en haut à droite) */
 .ds-root.ds-floating .ds-bar { top: auto; bottom: calc(17% + var(--ds-font) * 4.4); left: 50%; right: auto; transform: translateX(-50%); justify-content: center; width: max-content; max-width: 90%; }
 .ds-root.ds-floating .ds-status { margin-right: 0; }
+
+/* DarumaSub désactivé (interrupteur général ou par site) : plus rien n'est affiché */
+.ds-root.ds-off { display: none !important; }

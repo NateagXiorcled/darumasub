@@ -131,6 +131,7 @@ Clique sur l'icône **字** : le champ « Sous-titres auto ADN / Crunchyroll » 
 | ADN / Crunchyroll : « ajoute ta clé Jimaku » | Fais la partie 2. |
 | ADN / Crunchyroll : « introuvable » | Jimaku n'a pas encore cet épisode, ou le titre est en français sur la page. Tu peux glisser un fichier `.srt`/`.ass` sur la vidéo. |
 | Les sous-titres sont en avance ou en retard | Appuie sur **`[`** (plus tôt) ou **`]`** (plus tard). C'est mémorisé pour toute la série. |
+| Je veux retrouver le site normal (vidéo en français…) | Coupe DarumaSub : interrupteur dans l'icône **字**, bouton **⏻** sur la vidéo, ou **Alt + Maj + D**. Ou décoche « Activé sur YouTube » pour ce site seulement. |
 
 ### Mettre à jour DarumaSub
 1. Télécharge le nouveau `DarumaSub.zip` et dézippe-le **au même endroit** que l'ancien (remplace les fichiers).

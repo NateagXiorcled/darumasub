@@ -10,9 +10,22 @@
     : /disneyplus\.com$/.test(H) ? 'disney' : /crunchyroll\.com$/.test(H) ? 'crunchyroll' : /animationdigitalnetwork\./.test(H) ? 'adn' : 'other';
 
   // ---------------------------------------------------------------- Réglages
-  const DEFAULTS = { enabled: true, furigana: true, hoverPause: true, autoPause: false, blur: false, scale: 1 };
+  const DEFAULTS = { power: true, disabledSites: [], enabled: true, furigana: true, hoverPause: true, autoPause: false, blur: false, scale: 1 };
   let S = { ...DEFAULTS };
   chrome.storage.sync.get(DEFAULTS, (v) => { S = { ...DEFAULTS, ...v }; applySettings(); });
+  // Interrupteur général (popup, bouton ⏻, Alt+Maj+D) et désactivation par site
+  const isOn = () => S.power !== false && !(S.disabledSites || []).includes(SITE);
+  let lastPower = null;
+  function applyPower() {
+    const on = isOn();
+    document.documentElement.classList.toggle('ds-active', on && cues.length > 0);
+    if (root) root.classList.toggle('ds-off', !on);
+    if (on !== lastPower) {
+      lastPower = on;
+      window.postMessage({ __darumasub: 'content', type: 'power', on }, '*');
+      if (!on) { loopCue = null; if (SITE === 'disney') hideShadowSubs(false); }
+    }
+  }
   chrome.storage.onChanged.addListener((ch) => { for (const k in ch) S[k] = ch[k].newValue; applySettings(); });
   const save = (patch) => { Object.assign(S, patch); chrome.storage.sync.set(patch); applySettings(); };
 
@@ -67,7 +80,7 @@
     if (next !== cues) {
       cues = next; curIdx = -1; curSig = ''; curAct = []; loopCue = null; autoPausedIdx = -1;
       if (root) render();   // efface la phrase de la vidéo précédente
-      document.documentElement.classList.toggle('ds-active', cues.length > 0);
+      document.documentElement.classList.toggle('ds-active', isOn() && cues.length > 0);
       if (cues.length) { loadTokenizer(); setStatus(`日本語 ✓ ${t.label}`, true); }
     }
     curKey = k;
@@ -220,6 +233,7 @@
     if (ev.source !== window || !ev.data) return;
     const m = ev.data;
     if (m.__darumasub === 'dev' && m.type === 'reload') { chrome.runtime.sendMessage({ type: 'darumasub-reload' }); return; }
+    if (m.__darumasub === 'dev' && m.type === 'power') { save({ power: !!m.on }); return; }
     if (m.__darumasub === 'dev' && m.type === 'dump') {   // diagnostic : phrases autour du moment présent
       const t = now();
       document.documentElement.dataset.dsDump = JSON.stringify({
@@ -372,7 +386,7 @@
   }, true);
   window.addEventListener('drop', (e) => {
     const f = e.dataTransfer && [...e.dataTransfer.files].find((x) => SUB_EXT.test(x.name));
-    if (!f || !video()) return;
+    if (!f || !video() || !isOn()) return;
     e.preventDefault(); e.stopPropagation();
     loadFile(f);
   }, true);
@@ -547,7 +561,8 @@
         <button data-a="smaller" title="Texte plus petit">A−</button>
         <button data-a="bigger" title="Texte plus grand">A+</button>
         <button data-a="file" title="Charger un fichier .srt / .vtt / .ass">📂</button>
-        <button data-k="enabled" title="Afficher / masquer (H)">👁</button>
+        <button data-k="enabled" title="Masquer / afficher les sous-titres (H)">👁</button>
+        <button data-a="power" title="Désactiver DarumaSub partout (réactiver : icône 字 ou Alt+Maj+D)">⏻</button>
       </div>
       <div class="ds-line" lang="ja"></div>
       <div class="ds-popup" lang="ja"></div>`;
@@ -616,6 +631,7 @@
   }
 
   function applySettings() {
+    applyPower();
     if (!root) return;
     root.classList.toggle('ds-blur', !!S.blur);
     root.classList.toggle('ds-hidden', !S.enabled);
@@ -634,6 +650,7 @@
     else if (b.dataset.a === 'bigger') save({ scale: Math.min(2, +(S.scale + 0.1).toFixed(2)) });
     else if (b.dataset.a === 'smaller') save({ scale: Math.max(0.5, +(S.scale - 0.1).toFixed(2)) });
     else if (b.dataset.a === 'file') pickFile();
+    else if (b.dataset.a === 'power') save({ power: false });
   }
 
   let curSig = '', curAct = [];
@@ -753,6 +770,7 @@
   let lastHref = location.href;
   function tick() {
     if (location.href !== lastHref) { lastHref = location.href; offset = 0; curSeries = null; nativeNone = false; videoSince = 0; }
+    if (!isOn()) return;   // DarumaSub désactivé : on ne touche plus à rien
     maybeJimaku();
     if (activeKey() !== curKey) refreshTrack();
     if (floating) { if (ensureUI()) placeFloating(); }
@@ -799,7 +817,7 @@
 
   // ---------------------------------------------------------------- Raccourcis clavier
   window.addEventListener('keydown', (e) => {
-    if (!cues.length || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!isOn() || !cues.length || e.ctrlKey || e.metaKey || e.altKey) return;
     const tg = e.target;
     if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
     const v = video();

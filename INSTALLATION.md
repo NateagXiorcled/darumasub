@@ -36,6 +36,7 @@ Puis : furigana, **traduction du mot survolé** (FR si dispo, sinon EN), pause a
 | B | Flou (écoute d'abord, survole pour lire) |
 | Y | Furigana on/off |
 | H | Masquer / afficher |
+| Alt + Maj + D | Activer / désactiver DarumaSub (aussi : interrupteur de l'icône 字, bouton ⏻) |
 | [ / ] | Sous-titres plus tôt / plus tard de 0,5 s (`{` `}` = 0,1 s) — mémorisé pour toute la série |
 
 ## Limites connues

@@ -43,6 +43,9 @@
   let lastVideo = null;
   let attempts = 0;
   let done = false;
+  let power = null;     // null tant que content.js n'a pas donné l'état (on ne touche à rien avant)
+  let changed = null;   // { vid, prev } : piste d'origine, remise si on désactive DarumaSub
+  let offChecks = 0;
 
   function pickTrack(pr) {
     const r = pr && pr.captions && pr.captions.playerCaptionsTracklistRenderer;
@@ -75,6 +78,12 @@
       return true;
     }
     try {
+      const vid = (p.getVideoData() || {}).video_id;
+      if (!changed || changed.vid !== vid) {
+        let prev = null;
+        try { const cur = p.getOption('captions', 'track'); prev = cur && cur.languageCode ? JSON.parse(JSON.stringify(cur)) : null; } catch (e) { /* ignore */ }
+        changed = { vid, prev };
+      }
       p.loadModule && p.loadModule('captions');
       p.setOption('captions', 'track', choice.spec);
       const cur = p.getOption('captions', 'track') || {};
@@ -97,16 +106,44 @@
       lastVideo = vid;
       attempts = 0;
       done = false;
+      offChecks = 0;
       post({ type: 'video', videoId: vid });
+    }
+    // DarumaSub désactivé : YouTube retient la dernière langue de sous-titres (le japonais choisi
+    // par l'extension) et la remet tout seul. On la retire à l'ouverture de la vidéo, une seule fois.
+    if (power === false && offChecks < 8) {
+      offChecks++;
+      try {
+        const cur = p.getOption('captions', 'track') || {};
+        const lang = (cur.translationLanguage && cur.translationLanguage.languageCode) || cur.languageCode || '';
+        if (/^ja/.test(lang) && p.unloadModule) { p.unloadModule('captions'); offChecks = 99; }
+      } catch (e) { /* ignore */ }
     }
     // Le module de sous-titres ne se charge qu'une fois la vidéo lancée : on réessaie
     // souvent au début, puis toutes les 4 s tant que la piste n'est pas active.
     attempts++;
-    if (!done && (attempts < 40 || attempts % 5 === 0)) done = tryEnable();
+    if (power === true && !done && (attempts < 40 || attempts % 5 === 0)) done = tryEnable();
   }, 800);
 
   window.addEventListener('message', (ev) => {
     if (ev.source !== window || !ev.data || ev.data.__darumasub !== 'content') return;
     if (ev.data.type === 'retry') { attempts = 0; done = false; }
+    if (ev.data.type === 'power') {
+      const on = !!ev.data.on;
+      if (on === power) return;
+      power = on;
+      attempts = 0; done = false;
+      if (!on && changed) {
+        // DarumaSub désactivé : on remet les sous-titres YouTube comme avant
+        const p = player();
+        try {
+          // piste d'origine non japonaise (ex. français choisi par l'utilisateur) : on la remet ;
+          // sinon on coupe les sous-titres, comme sans l'extension
+          if (changed.prev && !/^ja/.test(changed.prev.languageCode || '')) p.setOption('captions', 'track', changed.prev);
+          else if (p.unloadModule) p.unloadModule('captions');
+        } catch (e) { /* ignore */ }
+        changed = null;
+      }
+    }
   });
 })();

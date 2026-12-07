@@ -86,6 +86,7 @@ Elle apparaît quand tu bouges la souris sur la vidéo, et indique d'où viennen
 | A− / A+ | taille du texte |
 | 📂 | charger un fichier de sous-titres |
 | 👁 | masquer / afficher les sous-titres |
+| ⏻ | désactiver DarumaSub (voir plus bas) |
 
 ### 5. Mode flou : écouter d'abord, lire ensuite
 
@@ -119,7 +120,21 @@ Quand la synchro automatique n'est pas possible (vidéo avec sous-titres incrust
 - Suit la vidéo en plein écran (vérifié sur Netflix) et dans le mini-lecteur de Disney+.
 - Passage à l'épisode suivant : les nouveaux sous-titres se chargent tout seuls.
 
-### 9. Réglages
+### 9. Activer / désactiver en un clic
+
+Tu regardes une vidéo en français et tu veux retrouver YouTube ou Netflix comme d'habitude ? Coupe DarumaSub :
+- **l'interrupteur** en haut de la fenêtre de réglages (icône **字**) ;
+- **le bouton ⏻** dans la barre d'outils sur la vidéo ;
+- **le raccourci `Alt` + `Maj` + `D`**.
+
+Désactivé, DarumaSub ne touche plus à rien : les sous-titres et les raccourcis du site reviennent à la normale (sur YouTube, la piste japonaise que l'extension avait choisie est retirée), et l'icône affiche **OFF**. Tu peux aussi le désactiver **sur un seul site** (case « Activé sur YouTube », par exemple).
+
+<p align="center">
+  <img src="docs/screenshots/09-reglages-haut.jpg" alt="DarumaSub activé" width="300">
+  <img src="docs/screenshots/11-desactive-haut.jpg" alt="DarumaSub désactivé" width="300">
+</p>
+
+### 10. Réglages
 
 Clique sur l'icône **字** dans la barre de Chrome.
 
@@ -157,6 +172,7 @@ Si tu utilises **asbplayer** ou **Yomitan**, désactive-les pour éviter les sou
 | Y | Furigana on/off |
 | H | Masquer / afficher |
 | [ / ] | Sous-titres plus tôt / plus tard de 0,5 s (`{` `}` = 0,1 s), mémorisé par série |
+| Alt + Maj + D | Activer / désactiver DarumaSub (partout) |
 
 ## Vie privée
 

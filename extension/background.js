@@ -9,7 +9,24 @@ const SUB_OK = /\.(srt|ass|ssa|vtt)$/i;
 
 chrome.runtime.onInstalled.addListener((d) => {
   if (d.reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
+  refreshBadge();
 });
+
+// ---- Interrupteur général : badge « OFF » sur l'icône + raccourci Alt+Maj+D
+async function refreshBadge() {
+  const { power } = await chrome.storage.sync.get({ power: true });
+  await chrome.action.setBadgeBackgroundColor({ color: '#6b6b6b' });
+  await chrome.action.setBadgeText({ text: power === false ? 'OFF' : '' });
+  await chrome.action.setTitle({ title: power === false ? 'DarumaSub (désactivé)' : 'DarumaSub' });
+}
+chrome.runtime.onStartup.addListener(refreshBadge);
+chrome.storage.onChanged.addListener((ch, area) => { if (area === 'sync' && ch.power) refreshBadge(); });
+chrome.commands.onCommand.addListener(async (cmd) => {
+  if (cmd !== 'toggle-power') return;
+  const { power } = await chrome.storage.sync.get({ power: true });
+  await chrome.storage.sync.set({ power: power === false });
+});
+refreshBadge();
 
 async function jimaku(path, key) {
   const r = await fetch(JIMAKU + path, { headers: { Authorization: key, 'X-Client-Id': 'DarumaSub/1.3' } });
